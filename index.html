@@ -150,19 +150,20 @@
             const usableWidth = galleryWidth - sidePadding * 2 - baseNodeSize;
             const usableHeight = galleryHeight - topPadding - 20 - baseNodeSize;
 
+            // id links to an entry in /assets/projects.json -> project.html?id=
             const nodeImages = [
-                {path: "/media/3d/orcKing01.jpg", color: "#1e90ff"},
-                {path: "/media/illustration/P_Rick01.jpg", color: "#1e90ff"},
-                {path: "/media/3d/The-Smeds-and-the-Smoos.jpeg", color: "#1e90ff"},
-                {path: "/media/3d/zog01.jpg", color: "#1e90ff"},
-                {path: "/media/illustration/Carnage01.jpg", color: "#1e90ff"},
-                {path: "/media/3d/HighwayRat01.jpg", color: "#1e90ff"},
-                {path: "/media/3d/Nazgul_Full_v002.jpg", color: "#1e90ff"},
-                {path: "/media/3d/Revolting-Rhymes-Wolf.jpg", color: "#1e90ff"},
-                {path: "/media/3d/SpaceMarines_UE.jpeg", color: "#1e90ff"},
-                {path: "/media/3d/Stick.Man_Sc8_Sh1.jpg", color: "#1e90ff"},
-                {path: "/media/3d/Steropes_Orb_WIP.png", color: "#1e90ff"},
-                {path: "/media/3d/necron_WIP.png", color: "#1e90ff"}
+                {path: "/media/3d/orcKing01.jpg", color: "#1e90ff", id: "orc-king", title: "Orc King"},
+                {path: "/media/illustration/P_Rick01.jpg", color: "#1e90ff", id: "rick", title: "Rick"},
+                {path: "/media/3d/The-Smeds-and-the-Smoos.jpeg", color: "#1e90ff", id: "smeds-and-smoos", title: "The Smeds and the Smoos"},
+                {path: "/media/3d/zog01.jpg", color: "#1e90ff", id: "zog", title: "Zog"},
+                {path: "/media/illustration/Carnage01.jpg", color: "#1e90ff", id: "carnage", title: "Carnage"},
+                {path: "/media/3d/HighwayRat01.jpg", color: "#1e90ff", id: "highway-rat", title: "The Highway Rat"},
+                {path: "/media/3d/Nazgul_Full_v002.jpg", color: "#1e90ff", id: "nazgul", title: "Nazgul"},
+                {path: "/media/3d/Revolting-Rhymes-Wolf.jpg", color: "#1e90ff", id: "revolting-rhymes", title: "Revolting Rhymes"},
+                {path: "/media/3d/SpaceMarines_UE.jpeg", color: "#1e90ff", id: "space-marines", title: "Space Marines"},
+                {path: "/media/3d/Stick.Man_Sc8_Sh1.jpg", color: "#1e90ff", id: "stickman", title: "Stick Man"},
+                {path: "/media/3d/Steropes_Orb_WIP.png", color: "#1e90ff", id: "steropes-orb", title: "Steropes Orb"},
+                {path: "/media/3d/necron_WIP.png", color: "#1e90ff", id: "necron", title: "Necron"}
             ];
 
             gallery.innerHTML = '';
@@ -429,6 +430,20 @@
                 nodeEl.appendChild(img);
                 gallery.appendChild(nodeEl);
                 node.element = nodeEl;
+
+                // Click through to the project page
+                const meta = nodeImages[i];
+                if (meta.id) {
+                    nodeEl.setAttribute("role", "link");
+                    nodeEl.setAttribute("tabindex", "0");
+                    nodeEl.setAttribute("aria-label", meta.title || "View project");
+                    nodeEl.title = meta.title || "";
+                    const go = () => { window.location.href = "/project.html?id=" + encodeURIComponent(meta.id); };
+                    nodeEl.addEventListener("click", go);
+                    nodeEl.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+                    });
+                }
 
                 // Hover effects
                 nodeEl.addEventListener("mouseenter", () => {
